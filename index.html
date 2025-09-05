@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📊 시스템 대시보드</title>
+  <style>
+    :root{
+      --bg:#0f172a; --muted:#94a3b8; --text:#e5e7eb;
+      --good:#10b981; --warn:#f59e0b; --bad:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px;background:#0b1324;color:var(--text);
+      font-family:system-ui, -apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;}
+    header{display:flex;gap:8px;align-items:center;margin-bottom:16px}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+    @media (max-width:900px){.cards{grid-template-columns:1fr}}
+    .card{background:#0e172a;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px;
+      box-shadow:0 10px 25px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.04)}
+    .title{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+    .value{margin-top:8px;font-size:34px;font-weight:800;display:flex;gap:8px;align-items:flex-end}
+    .pill{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#0a1220;color:var(--muted);
+      border:1px solid rgba(255,255,255,.08)}
+    .good{color:var(--good)!important}.warn{color:var(--warn)!important}.bad{color:var(--bad)!important}
+    .panel{background:#0e172a;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:12px}
+    #usageChart{max-width:1200px;margin:10px auto 24px}
+    .footnote{margin-top:8px;text-align:center;color:var(--muted);font-size:12px}
+
+    /* ▼ 모달 스타일 */
+    .modal-backdrop{
+      position:fixed; inset:0; background:rgba(0,0,0,.55);
+      display:none; align-items:center; justify-content:center; z-index:9999;
+    }
+    .modal{width:min(520px,92vw); background:#0e172a; color:var(--text); border-radius:14px;
+      border:1px solid rgba(255,255,255,.08); box-shadow:0 20px 60px rgba(0,0,0,.5); overflow:hidden;}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .modal-title{font-weight:800}
+    .modal-body{padding:18px 16px;line-height:1.6}
+    .modal-actions{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06)}
+    .btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0b1220;color:#e5e7eb;cursor:pointer}
+    .btn.primary{background:#ef4444;border-color:#ef4444}
+  </style>
+</head>
+<body>
+  <header><h1>시스템 대시보드 · 실시간</h1></header>
+
+  <section class="cards">
+    <article class="card"><div class="title">CPU</div><div class="value"><span id="cpu-value">0</span><span>%</span><span class="pill" id="cpu-badge">idle</span></div><div id="cpu-trend" class="trend">-</div></article>
+    <article class="card"><div class="title">Memory</div><div class="value"><span id="mem-value">0</span><span>%</span><span class="pill" id="mem-badge">idle</span></div><div id="mem-trend" class="trend">-</div></article>
+    <article class="card"><div class="title">Disk</div><div class="value"><span id="disk-value">0</span><span>%</span><span class="pill" id="disk-badge">idle</span></div><div id="disk-trend" class="trend">-</div></article>
+  </section>
+
+  <section class="panel">
+    <div id="usageChart"></div>
+    <div class="footnote">데모용 랜덤 데이터 · 1초 간격 업데이트</div>
+  </section>
+
+  <!-- ▼ 모달 DOM -->
+  <div class="modal-backdrop" id="alert-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="alert-title">
+      <div class="modal-header">
+        <div class="modal-title" id="alert-title">⚠️ 리소스 임계치 경고</div>
+        <button class="btn" id="alert-close">닫기</button>
+      </div>
+      <div class="modal-body" id="alert-message">내용</div>
+      <div class="modal-actions">
+        <button class="btn" id="alert-mute-5">5분동안 무시</button>
+        <button class="btn primary" id="alert-ok">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS 소스 모듈 로드 -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

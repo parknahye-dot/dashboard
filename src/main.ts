@@ -1,46 +1,24 @@
-import ApexCharts, { ApexOptions } from "apexcharts";
+// src/main.ts
+import ApexCharts from "apexcharts";
 
-// 샘플 데이터
-const data = [
-  { month: "1월", value: 120 },
-  { month: "2월", value: 150 },
-  { month: "3월", value: 180 },
-  { month: "4월", value: 130 },
-  { month: "5월", value: 200 },
-  { month: "6월", value: 250 },
-  { month: "7월", value: 300 },
-  { month: "8월", value: 280 },
-  { month: "9월", value: 260 },
-  { month: "10월", value: 310 },
-  { month: "11월", value: 400 },
-  { month: "12월", value: 450 },
-];
- 
-// 옵션 정의
-const options: ApexOptions = {
-  chart: {
-    type: "bar",
-    height: 350,
-    toolbar: { show: false },
-  },
-  plotOptions: {
-    bar: {
-      horizontal: false,
-      columnWidth: "50%",
-      borderRadius: 6,
-    },
-  },
-  xaxis: {
-    categories: data.map((d) => d.month),
-  },
-  series: [
-    {
-      name: "매출",
-      data: data.map((d) => d.value),
-    },
-  ],
-};
+console.log("[main] init"); // 디버그 표시
 
-// 차트 렌더링
-const chart = new ApexCharts(document.querySelector("#chart"), options);
-chart.render();
+const el = document.querySelector("#chart") as HTMLElement | null;
+if (!el) {
+  console.error("[main] #chart 요소를 찾을 수 없습니다.");
+} else {
+  const options: ApexCharts.ApexOptions = {
+    chart: { type: "bar", height: 420, toolbar: { show: true } },
+    title: { text: "월별 매출 추이 BarChart", align: "center" },
+    series: [
+      { name: "매출", data: [120, 180, 150, 90, 230, 260, 310, 280, 200, 340, 410, 460] }
+    ],
+    xaxis: {
+      categories: ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"]
+    },
+    dataLabels: { enabled: true }
+  };
+
+  const chart = new ApexCharts(el, options);
+  chart.render().then(() => console.log("[main] chart rendered"));
+}
